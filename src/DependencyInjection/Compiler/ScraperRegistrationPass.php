@@ -6,7 +6,6 @@ use Kurozumi\WebScraperBundle\Service\Context;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\Compiler\PriorityTaggedServiceTrait;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
-use Symfony\Component\DependencyInjection\Reference;
 
 class ScraperRegistrationPass implements CompilerPassInterface
 {
@@ -18,8 +17,9 @@ class ScraperRegistrationPass implements CompilerPassInterface
     {
         $definition = $container->findDefinition(Context::class);
 
-        foreach($this->findAndSortTaggedServices(self::TAG, $container) as $id) {
-            $definition->addMethodCall('addScraper', [new Reference($id)]);
+        // findAndSortTaggedServices() は Reference を返すのでそのまま渡す
+        foreach($this->findAndSortTaggedServices(self::TAG, $container) as $reference) {
+            $definition->addMethodCall('addScraper', [$reference]);
         }
     }
 }

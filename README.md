@@ -2,6 +2,13 @@
 
 Manage multiple Web Scraper bundle for Symfony.
 
+## Requirements
+
+| Bundle | Symfony | PHP    |
+| ------ | ------- | ------ |
+| 7.x    | ^7.0    | >= 8.2 |
+| 6.1.x  | ^6.1    | >= 8.1 |
+
 ## Install
 
 ```
